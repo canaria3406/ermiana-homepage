@@ -40,45 +40,47 @@
     --theme-menu-shadow: 0 18px 40px rgba(28, 47, 90, .14), 0 2px 6px rgba(28, 47, 90, .06);
 }
 
-/* Dark theme: soft blue-gray ground, with contrast kept close to the light theme so it stays easy on the eyes; the pale 藍白 accent carries the brand color. Set by the inline script in <head>. */
+/* Dark theme: neutral 墨 ground with gray text, and hairlines instead of filled panels, glows, gradients or
+   shadows. Indigo marks the headline's second line, section labels, small icons and the primary button; the brand
+   icons, the verified badge's text and the source links stay gray. */
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --ink: #d6dbe4;
-    --surface: #22252b;
+    --ink: #e0e2e4;
+    --surface: #151617;
     --line: rgba(255, 255, 255, .08);
-    --shadow: 0 28px 80px rgba(0, 0, 0, .4);
-    --theme-aijiro: rgba(165, 200, 232, .1);
-    --theme-aiiro: #bdd2e6;
-    --theme-seiran: #9fbdd8;
-    --theme-konjyo: #d6dbe4;
-    --theme-muted: #a3a9b3;
-    --theme-paper: #181a1f;
-    --theme-line: rgba(255, 255, 255, .08);
-    --theme-line-strong: rgba(255, 255, 255, .16);
-    --theme-line-hover: rgba(255, 255, 255, .24);
-    --theme-glass: rgba(34, 37, 43, .72);
-    --theme-glass-soft: rgba(255, 255, 255, .03);
-    --theme-glass-strong: rgba(40, 43, 50, .94);
-    --theme-inset: rgba(255, 255, 255, .05);
-    --theme-tint: rgba(255, 255, 255, .05);
-    --theme-badge: rgba(255, 255, 255, .05);
-    --theme-glow: rgba(255, 255, 255, .03);
-    --theme-card-gradient: linear-gradient(125deg, rgba(40, 43, 50, .9), rgba(31, 34, 39, .7));
-    --theme-button: #a9c3db;
-    --theme-button-hover: #bcd1e4;
-    --theme-on-button: #14202f;
-    --theme-skip-bg: #a9c3db;
-    --theme-note-border: rgba(255, 255, 255, .1);
-    --theme-footer-bg: rgba(34, 37, 43, .72);
-    --theme-action-border: rgba(255, 255, 255, .12);
-    --theme-action-bg: rgba(255, 255, 255, .03);
+    --shadow: 0 24px 60px rgba(0, 0, 0, .28);
+    --theme-aijiro: rgba(255, 255, 255, .05);
+    --theme-aiiro: #b7cde4;
+    --theme-seiran: #93b2d3;
+    --theme-konjyo: #e0e2e4;
+    --theme-muted: #92959a;
+    --theme-paper: #151617;
+    --theme-line: rgba(255, 255, 255, .09);
+    --theme-line-strong: rgba(255, 255, 255, .2);
+    --theme-line-hover: rgba(255, 255, 255, .3);
+    --theme-glass: rgba(21, 22, 23, .86);
+    --theme-glass-soft: transparent;
+    --theme-glass-strong: rgba(28, 29, 31, .96);
+    --theme-inset: transparent;
+    --theme-tint: rgba(255, 255, 255, .035);
+    --theme-badge: transparent;
+    --theme-glow: transparent;
+    --theme-card-gradient: none;
+    --theme-button: #3c5878;
+    --theme-button-hover: #466588;
+    --theme-on-button: #f2f4f6;
+    --theme-skip-bg: #3c5878;
+    --theme-note-border: rgba(255, 255, 255, .14);
+    --theme-footer-bg: transparent;
+    --theme-action-border: rgba(255, 255, 255, .15);
+    --theme-action-bg: transparent;
     --theme-card-hover-border: rgba(255, 255, 255, .22);
-    --theme-inset-soft: rgba(255, 255, 255, .05);
-    --theme-inset-strong: rgba(255, 255, 255, .05);
-    --theme-pref-bg: rgba(255, 255, 255, .06);
-    --theme-pref-hover: rgba(255, 255, 255, .08);
-    --theme-menu-bg: #282b32;
-    --theme-menu-shadow: 0 18px 40px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .3);
+    --theme-inset-soft: transparent;
+    --theme-inset-strong: transparent;
+    --theme-pref-bg: #2a2c2f;
+    --theme-pref-hover: #37393d;
+    --theme-menu-bg: #1d1e20;
+    --theme-menu-shadow: 0 14px 32px rgba(0, 0, 0, .32);
 }
 /* canaria.css tokens, mapped to ermiana's own palette. The [data-theme] selector outranks
    canaria.css's dark block; the values follow the light and dark --theme-* tokens above. */
@@ -132,13 +134,18 @@
     --ui-skip-bg: var(--theme-skip-bg);
     --ui-skip-ink: var(--theme-on-button);
 }
+/* Dark panels lie flat on the ground. The header glass is a step lighter than the page, so it still reads as
+   glass, and lets more of the content through than the light one because dark content shows less. */
+:root[data-theme="dark"] {
+    --ui-glass: rgba(36, 38, 41, .58);
+    --ui-panel-shadow: 0 0 0 transparent;
+    --ui-panel-hover-shadow: 0 0 0 transparent;
+    --ui-footer-shadow: none;
+}
 html {
     overflow-x: clip;
 }
-:root:lang(ja) {
-    line-break: strict;
-}
-/* Font family and rhythm come from canaria.css. */
+/* Font family and rhythm come from canaria.css; English and Japanese adjust them at the end of this file. */
 body {
     color: var(--ink);
     background: radial-gradient(circle at 7% 8%, var(--theme-glow), transparent 28rem), var(--theme-paper);
@@ -272,6 +279,9 @@ body {
     background: linear-gradient(135deg, rgba(103,201,235,.45), rgba(46,72,113,.28));
     filter: blur(38px);
     border-radius: 50%;
+}
+:root[data-theme="dark"] .preview-glow {
+    display: none;
 }
 .discord-window {
     position: relative;
@@ -1043,13 +1053,6 @@ body {
         display: block;
         text-wrap: balance;
     }
-    .hero-lede:lang(ja) {
-        line-height: 1.85;
-    }
-    .hero-lede:lang(en) {
-        max-width: 36ch;
-        line-height: 1.8;
-    }
     .hero-actions {
         gap: 20px;
         margin-top: 24px;
@@ -1196,11 +1199,143 @@ body {
     }
 }
 
-@media (max-width: 340px) {
-    .hero h1:lang(ja) {
-        font-size: 10vw;
+/* Dark theme: gray instead of the accent. */
+:root[data-theme="dark"] :is(.eyebrow span, .platform-directory i, .source-platform, .source-arrow, .source-action, .opensource .ui-text-link) {
+    color: #b4b7ba;
+}
+:root[data-theme="dark"] .opensource .ui-text-link:hover {
+    border-color: #b4b7ba;
+}
+
+/* ---------- English and Japanese type ----------
+   Every rule starts from :root:lang(), so the Chinese pages keep canaria.css's type untouched. */
+
+/* Inter for Latin text. The name is ermiana's own: the Chinese font stack also lists "Inter" and
+   must not pick this up. Browsers download it only on the English and Japanese pages. */
+@font-face {
+    font-family: "Ermiana Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.2/files/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+:root:is(:lang(en), :lang(ja)) :is(.ui-lede, .preview-benefits dd) {
+    text-wrap: pretty;
+}
+/* Full column width on desktop, so ledes end on the same right edge as the text below them. */
+:root:is(:lang(en), :lang(ja)) .ui-lede {
+    max-width: 530px;
+}
+
+/* Inter's figures are wider than the system fonts'. */
+:root:is(:lang(en), :lang(ja)) .hero-proof strong {
+    font-size: 19px;
+}
+:root:is(:lang(en), :lang(ja)) .community-stats dd {
+    font-size: clamp(24px, 2.4vw, 32px);
+}
+
+/* English: tight display headings, open text. */
+:root:lang(en) {
+    --ui-font: "Ermiana Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+:root:lang(en) .hero h1 {
+    font-size: clamp(42px, 4.8vw, 62px);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -.03em;
+}
+:root:lang(en) .hero-lede {
+    line-height: 1.7;
+}
+:root:lang(en) .ui-heading {
+    font-size: clamp(28px, 2.8vw, 36px);
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -.022em;
+}
+:root:lang(en) .ui-lede {
+    line-height: 1.75;
+}
+:root:lang(en) :is(.preview-benefits dd, .command-note, .platforms-heading > p) {
+    line-height: 1.65;
+}
+
+/* Japanese: full-width kana. Without "Noto Sans JP" ahead of it, Windows falls back to Yu Gothic UI,
+   an interface font with condensed kana. Headings use proportional spacing (palt) instead of negative tracking. */
+:root:lang(ja) {
+    --ui-font: "Ermiana Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic Medium", Meiryo, sans-serif;
+    line-break: strict;
+}
+:root:lang(ja) :is(.hero h1, .ui-heading, .command-heading h3, .preview-benefits dt) {
+    font-feature-settings: "palt";
+    letter-spacing: .02em;
+    word-break: auto-phrase;
+}
+:root:lang(ja) .hero h1 {
+    font-size: clamp(36px, 3.8vw, 48px);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: .06em;
+}
+:root:lang(ja) .ui-heading {
+    font-size: clamp(24px, 2.4vw, 31px);
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: .05em;
+}
+:root:lang(ja) :is(.hero-lede, .ui-lede) {
+    letter-spacing: .02em;
+    line-height: 1.95;
+}
+:root:lang(ja) .hero-lede {
+    font-size: 15px;
+    word-break: auto-phrase;
+}
+:root:lang(ja) :is(.preview-benefits dd, .command-note, .platforms-heading > p) {
+    letter-spacing: .01em;
+    line-height: 1.85;
+}
+:root:lang(ja) .ui-label {
+    letter-spacing: .08em;
+}
+
+@media (max-width: 680px) {
+    :root:is(:lang(en), :lang(ja)) .hero-proof strong {
+        font-size: clamp(13px, 4.2vw, 18px);
     }
-    .hero-lede:lang(ja) {
-        letter-spacing: -.05em;
+    :root:is(:lang(en), :lang(ja)) .community-stats dd {
+        font-size: clamp(18px, 5.4vw, 30px);
+    }
+    :root:lang(en) .hero h1 {
+        font-size: clamp(36px, 10.5vw, 50px);
+    }
+    :root:lang(en) .hero-lede {
+        max-width: 36ch;
+    }
+    :root:lang(en) .ui-heading {
+        font-size: clamp(21px, 6.4vw, 28px);
+    }
+    :root:lang(ja) .hero h1 {
+        font-size: clamp(27px, 8.4vw, 42px);
+    }
+    /* Sized so each hand-broken line stays whole down to 320px. */
+    :root:lang(ja) .hero-lede {
+        font-size: clamp(13px, 3.9vw, 15px);
+        font-feature-settings: "palt";
+        letter-spacing: 0;
+        line-height: 1.9;
+    }
+    :root:lang(ja) .ui-heading {
+        font-size: clamp(20px, 6vw, 25px);
+    }
+}
+
+@media (max-width: 340px) {
+    :root:lang(ja) .community-stats dt {
+        font-size: 11px;
+        letter-spacing: -.03em;
     }
 }
