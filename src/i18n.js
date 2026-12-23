@@ -93,7 +93,7 @@ window.ERMIANA_I18N = {
         statServers: 'Discordサーバー',
         statUsers: 'ユーザー',
         statSpeed: '平均解析時間',
-        statStars: 'GitHubの\u200Bスター',
+        statStars: 'GitHubのスター',
         featLabel: 'リンクの自動プレビュー',
         featTitle: 'リンクを貼るだけで、<br>内容がひと目でわかる。',
         previewAria: 'Discordでのermianaのプレビュー例',

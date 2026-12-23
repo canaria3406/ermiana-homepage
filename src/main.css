@@ -263,10 +263,6 @@ body {
 .ui-stats [data-i18n="statServers"]:lang(zh) {
     word-break: keep-all;
 }
-/* The Japanese label has a zero-width space after の, the only place it should wrap. */
-.ui-stats [data-i18n="statStars"]:lang(ja) {
-    word-break: keep-all;
-}
 
 /* Discord preview */
 .preview-stage {
@@ -785,6 +781,9 @@ body {
 .community-stats {
     grid-template-columns: 1fr 1.3fr .75fr;
 }
+.community-stats dt {
+    white-space: nowrap;
+}
 .source-card {
     min-width: 0;
     display: block;
@@ -1145,8 +1144,12 @@ body {
     .trust .ui-heading {
         font-size: 26px;
     }
+    /* Columns follow their content, so the one-line labels fit in every language. */
     .community-stats {
-        grid-template-columns: 1fr 1.3fr .65fr;
+        grid-template-columns: repeat(3, auto);
+    }
+    .community-stats > div:last-child {
+        padding-right: 0;
     }
     .community-stats > div {
         gap: 6px;
@@ -1185,8 +1188,14 @@ body {
     .command-list dd {
         flex-direction: row;
     }
-    .community-stats > div {
+    .community-stats > div:not(:last-child) {
         padding-inline: 8px;
+    }
+    .community-stats > div:first-child {
+        padding-left: 0;
+    }
+    .community-stats > div:last-child {
+        padding-left: 8px;
     }
     .community-stats dd {
         font-size: 22px;
@@ -1333,9 +1342,22 @@ body {
     }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 350px) {
+    /* Room for 日本語 on one line next to the invite button. */
+    :root:lang(ja) .lang-current {
+        white-space: nowrap;
+    }
+    :root:lang(ja) .site-header .brand {
+        gap: 6px;
+        font-size: 16px;
+    }
+    :root:lang(ja) .header-tools {
+        gap: 6px;
+    }
     :root:lang(ja) .community-stats dt {
         font-size: 11px;
-        letter-spacing: -.03em;
+    }
+    :root:lang(ja) .community-stats dd {
+        font-size: 17px;
     }
 }
