@@ -135,6 +135,9 @@
 html {
     overflow-x: clip;
 }
+:root:lang(ja) {
+    line-break: strict;
+}
 /* Font family and rhythm come from canaria.css. */
 body {
     color: var(--ink);
@@ -249,6 +252,13 @@ body {
 .hero-proof span,
 .ui-badge {
     font-size: 12px;
+}
+.ui-stats [data-i18n="statServers"]:lang(zh) {
+    word-break: keep-all;
+}
+/* The Japanese label has a zero-width space after の, the only place it should wrap. */
+.ui-stats [data-i18n="statStars"]:lang(ja) {
+    word-break: keep-all;
 }
 
 /* Discord preview */
@@ -989,10 +999,6 @@ body {
     .nav-cta .nav-cta-icon {
         display: block;
     }
-    .lede-line {
-        display: block;
-        text-wrap: balance;
-    }
     .hero {
         min-height: auto;
         padding: 64px 0 76px;
@@ -1032,6 +1038,17 @@ body {
         max-width: 410px;
         margin-top: 18px;
         font-size: 15px;
+    }
+    .lede-line {
+        display: block;
+        text-wrap: balance;
+    }
+    .hero-lede:lang(ja) {
+        line-height: 1.85;
+    }
+    .hero-lede:lang(en) {
+        max-width: 36ch;
+        line-height: 1.8;
     }
     .hero-actions {
         gap: 20px;
@@ -1170,5 +1187,20 @@ body {
     }
     .community-stats dd {
         font-size: 22px;
+    }
+}
+
+@media (max-width: 350px) {
+    .lede-tail {
+        display: block;
+    }
+}
+
+@media (max-width: 340px) {
+    .hero h1:lang(ja) {
+        font-size: 10vw;
+    }
+    .hero-lede:lang(ja) {
+        letter-spacing: -.05em;
     }
 }

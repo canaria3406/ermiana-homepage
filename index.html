@@ -42,10 +42,10 @@
     <!-- Styles: vendor, shared UI, then page overrides. -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://canaria.cc/canaria.css?v=2">
-    <link rel="stylesheet" href="src/main.css?v=16">
+    <link rel="stylesheet" href="src/main.css?v=17">
     <!-- Set the theme and language before paint; defer translations before the page script. -->
     <script src="https://canaria.cc/canaria.js?v=2"></script>
-    <script src="src/i18n.js?v=6" defer></script>
+    <script src="src/i18n.js?v=7" defer></script>
     <script src="src/main.js?v=12" defer></script>
     <!-- Analytics: initialize the queue before loading the independent async script. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKB7TQQ1EG"></script>
@@ -95,7 +95,7 @@
             <div class="hero-copy">
                 <p class="eyebrow"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span data-i18n="eyebrow">Discord 認證機器人</span></p>
                 <h1 id="hero-title" data-i18n-html="heroTitle">讓你的預覽，<br><span><span class="hero-highlight">不再只是預覽</span>。</span></h1>
-                <p class="hero-lede" data-i18n-html="heroLede"><span class="lede-line">ermiana 會自動解析分享內容，</span><span class="lede-line">把失效的圖片、標題和內文重新帶回 Discord。</span><span class="lede-line">少一次跳轉，多一點順暢的對話。</span></p>
+                <p class="hero-lede" data-i18n-html="heroLede"><span class="lede-line">ermiana 會自動解析分享內容，</span><span class="lede-line">把失效的圖片、標題和內文<span class="lede-tail">重新帶回 Discord。</span></span><span class="lede-line">少一次跳轉，多一點順暢的對話。</span></p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="https://discord.com/application-directory/1078919650764652594" target="_blank" rel="noreferrer"><span data-i18n="heroCta">邀請機器人</span> <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M4 4h12v12"></path></svg></a>
                     <a class="hero-platform-link" href="#platforms"><span data-i18n="heroPlatforms">查看支援網站</span> <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4.5 10.5 10 16l5.5-5.5"></path></svg></a>
@@ -191,15 +191,15 @@
 
         <section class="trust section-shell" data-reveal aria-labelledby="trust-title">
             <div class="trust-copy"><p class="ui-label" data-i18n="trustLabel">受到廣泛信任</p><h2 class="ui-heading" id="trust-title" data-i18n-html="trustTitle">從小群組，<br>到熱鬧的大型社群。</h2><p class="ui-lede" data-i18n-html="trustDesc">管理員可以放心邀請，成員幾乎感覺不到他的存在。<br>不需要學習新的操作方式，也不必改變原本分享連結的習慣——只會發現每個連結的預覽都變得更完整、更清楚，也更容易閱讀。</p></div>
-            <dl class="community-stats ui-stats ui-stats--large"><div><dt data-i18n="statServers">Discord 伺服器</dt><dd>6,500<span>+</span></dd></div><div><dt data-i18n="statUsers">使用者</dt><dd>1,000,000<span>+</span></dd></div><div><dt>GitHub Stars</dt><dd>60<span>+</span></dd></div></dl>
+            <dl class="community-stats ui-stats ui-stats--large"><div><dt data-i18n="statServers">Discord 伺服器</dt><dd>6,500<span>+</span></dd></div><div><dt data-i18n="statUsers">使用者</dt><dd>1,000,000<span>+</span></dd></div><div><dt data-i18n="statStars">GitHub Stars</dt><dd>60<span>+</span></dd></div></dl>
         </section>
 
         <section class="opensource section-shell" data-reveal aria-labelledby="opensource-title">
-            <div class="opensource-copy"><p class="ui-label">OPEN SOURCE</p><h2 class="ui-heading" id="opensource-title" data-i18n-html="osTitle">信任，建立在<br>透明與認證之上。</h2><p class="ui-lede" data-i18n-html="osDesc">開放原始碼、通過 Discord 官方認證，讓信任不只停留在承諾。<br>使用 MIT 授權開放原始碼，並部署於 Google Cloud。從程式碼、平台認證到服務基礎設施，我們選擇用看得見的方式建立信任。</p><a class="ui-text-link" href="https://github.com/canaria3406/ermiana" target="_blank" rel="noreferrer"><span data-i18n="osLink">在 GitHub 查看原始碼</span> <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M4 4h12v12"></path></svg></a></div>
+            <div class="opensource-copy"><p class="ui-label" data-i18n="osLabel">OPEN SOURCE</p><h2 class="ui-heading" id="opensource-title" data-i18n-html="osTitle">信任，建立在<br>透明與認證之上。</h2><p class="ui-lede" data-i18n-html="osDesc">開放原始碼、通過 Discord 官方認證，讓信任不只停留在承諾。<br>使用 MIT 授權開放原始碼，並部署於 Google Cloud。從程式碼、平台認證到服務基礎設施，我們選擇用看得見的方式建立信任。</p><a class="ui-text-link" href="https://github.com/canaria3406/ermiana" target="_blank" rel="noreferrer"><span data-i18n="osLink">在 GitHub 查看原始碼</span> <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M4 4h12v12"></path></svg></a></div>
             <a class="source-card ui-panel" href="https://github.com/canaria3406/ermiana" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 ermiana 原始碼" data-i18n-aria="osCardAria">
                 <div class="source-card-top"><span class="source-platform"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</span><svg class="link-arrow source-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M4 4h12v12"></path></svg></div>
                 <div class="source-card-body"><p class="source-owner">canaria3406 /</p><h3>ermiana</h3><p class="source-summary">A Discord bot that provides better link previews with images and webpage content. Supports popular sites across Taiwan and East Asia.</p></div>
-                <div class="source-card-footer"><span class="source-license"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>MIT License</span><span class="source-action"><span data-i18n="osAction">檢視原始碼</span> <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12M10.5 4.5 16 10l-5.5 5.5"></path></svg></span></div>
+                <div class="source-card-footer"><span class="source-license"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span data-i18n="osLicense">MIT License</span></span><span class="source-action"><span data-i18n="osAction">檢視原始碼</span> <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12M10.5 4.5 16 10l-5.5 5.5"></path></svg></span></div>
             </a>
         </section>
 
